@@ -94,21 +94,69 @@
 
     <!-- support.js pulls React/ReactDOM/Babel from unpkg: open the connection early -->
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
-    <!-- Site copy for each language. Plain head scripts (not <helmet>) so
-         they're loaded synchronously, before support.js mounts the page. -->
-    <script src="./translations/site/en.js"></script>
-    <script src="./translations/site/id.js"></script>
-    <script src="./translations/site/ja.js"></script>
-    <link rel="preload" as="image" href="./img/cover-front.svg" />
-    <script src="./support.js"></script>
+    <!-- Static first paint: a plain-HTML copy of the closed splash book, shown
+         before (or without) React. Crawlers and screenshot services that run
+         JS but never get React/Babel from unpkg would otherwise see a blank
+         page. Removed in Component.componentDidMount, where the real splash
+         takes over in the same spot. Hidden when JS is off (noscript wins). -->
+    <style>
+      #static-shell {
+        position: fixed;
+        inset: 0;
+        z-index: 400;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        background: radial-gradient(circle at 50% 42%, oklch(0.965 0.015 88), oklch(0.9 0.018 85) 130%);
+      }
+      #static-shell .ss-book {
+        position: relative;
+        width: clamp(230px, 30vw, 360px);
+        aspect-ratio: 3 / 4;
+        container-type: inline-size;
+        border-radius: 6px 16px 16px 6px;
+        background: #76a9a9 url("./img/cover-front.svg") center / 100% 100% no-repeat;
+        box-shadow: 0 18px 34px oklch(0.2 0.02 85 / 0.32), inset 0 0 0 1px oklch(0.42 0.05 200 / 0.7);
+        filter: drop-shadow(0 30px 40px oklch(0.2 0.02 85 / 0.28));
+        color: #fff3c9;
+        text-shadow: 0 1px 1px #173b3f, 0 0 8px rgb(23 59 63 / 0.55);
+      }
+      #static-shell .ss-book span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        line-height: 1;
+      }
+      #static-shell .ss-title { top: 11%; font: 700 13cqw 'Caveat', cursive; }
+      #static-shell .ss-badge { top: 80%; font: 600 3.4cqw 'IBM Plex Mono', monospace; letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; }
+      #static-shell .ss-sub { top: 84.6%; font: 600 4.8cqw 'Caveat', cursive; }
+    </style>
+    <noscript><style>#static-shell { display: none; }</style></noscript>
+    <!-- Site copy for each language. Plain head scripts (not <helmet>), deferred
+         so they don't block the static first paint; defer keeps document order,
+         so they still run before support.js boots and mounts the page. -->
+    <script src="./translations/site/en.js" defer></script>
+    <script src="./translations/site/id.js" defer></script>
+    <script src="./translations/site/ja.js" defer></script>
+    <link rel="preload" as="image" href="./img/cover-front.svg" fetchpriority="high" />
+    <script src="./support.js" defer></script>
   </head>
   <body>
+    <div id="static-shell" aria-hidden="true">
+      <div class="ss-book">
+        <span class="ss-title">P.G.</span>
+        <span class="ss-badge">Notebook</span>
+        <span class="ss-sub">a little portfolio, well-loved</span>
+      </div>
+    </div>
     <!-- Crawler / no-JS fallback: the notebook itself renders client-side, so
          this gives search engines and no-JS visitors the real content. -->
     <noscript>
       <main style="max-width: 720px; margin: 40px auto; padding: 0 20px; font-family: Georgia, serif; line-height: 1.6; color: #2a2620">
         <header>
-          <img src="./img/profile-picture.jpg" alt="Portrait of Panji Gemilang" width="160" height="213" style="object-fit: cover" />
+          <img src="./img/profile-picture.webp" alt="Portrait of Panji Gemilang" width="160" height="213" style="object-fit: cover" />
           <h1>Panji Gemilang — Software Engineer &amp; Mobile Developer</h1>
           <p>Software Engineer with 5+ years of experience building modern, scalable, and user-focused web and mobile applications. Currently a Fullstack Developer at Opsigo.</p>
         </header>
@@ -1891,7 +1939,7 @@
                         <image-slot
                           id="cover-profile-photo"
                           placeholder="Panji Gemilang — Profile"
-                          src="./img/profile-picture.jpg"
+                          src="./img/profile-picture.webp"
                           shape="rect"
                           fit="cover"
                           style="
@@ -2084,7 +2132,7 @@
                             <sc-for list="{{ app.shots }}" as="shot">
                               <span class="pola {{ shot.cls }}" aria-hidden="{{ shot.hidden }}">
                                 <span class="pola-window">
-                                  <img src="{{ shot.src }}" alt="{{ shot.alt }}" draggable="false" />
+                                  <img src="{{ shot.src }}" alt="{{ shot.alt }}" loading="lazy" decoding="async" draggable="false" />
                                   <span class="chem"></span>
                                 </span>
                                 <span class="pola-caption">{{ shot.caption }}</span>
@@ -2097,7 +2145,7 @@
                         <div class="app-notes">
                           <span class="stamp {{ app.stampCls }}">{{ app.stamp }}</span>
                           <div class="app-name">
-                            <img src="{{ app.icon }}" alt="" width="52" height="52" />
+                            <img src="{{ app.icon }}" alt="" width="52" height="52" loading="lazy" decoding="async" />
                             <h4>{{ app.title }}</h4>
                           </div>
                           <p class="app-hook">{{ app.hook }}</p>
@@ -3121,6 +3169,7 @@
                       >
                         <img
                           src="{{ thumb.src }}"
+                          loading="lazy"
                           alt="{{ thumb.caption }}"
                           decoding="async"
                           style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block"
@@ -3424,6 +3473,7 @@
             >
               <img
                 src="{{ lightboxImage.src }}"
+                loading="lazy"
                 alt="{{ lightboxImage.caption }}"
                 style="
                   max-width: 100%;
@@ -3881,6 +3931,9 @@
         onTrackLeave = () => { if (this.trackEl) this.trackEl.style.animationPlayState = ''; };
 
         componentDidMount() {
+          // The real splash is now on screen: drop the static first-paint copy.
+          const staticShell = document.getElementById('static-shell');
+          if (staticShell) staticShell.remove();
           if (!this.canHover) {
             if (this.cursorEl) this.cursorEl.style.display = 'none';
           } else {
@@ -4512,9 +4565,9 @@
               role: 'Fullstack Developer',
               link: 'https://haikal-management.vercel.app',
               images: [
-                { id: 'project-haikal-1', src: './img/haikal-ss1.jpg' },
-                { id: 'project-haikal-2', src: './img/haikal-ss2.jpg' },
-                { id: 'project-haikal-3', src: './img/haikal-ss3.jpg' },
+                { id: 'project-haikal-1', src: './img/haikal-ss1.webp' },
+                { id: 'project-haikal-2', src: './img/haikal-ss2.webp' },
+                { id: 'project-haikal-3', src: './img/haikal-ss3.webp' },
               ],
               technologies: ['TypeScript', 'Laravel', 'PostgreSQL', 'TailwindCSS', 'shadcn/ui'],
             },
@@ -4524,9 +4577,9 @@
               role: 'Fullstack Developer',
               link: 'https://opsileave.vercel.app',
               images: [
-                { id: 'project-opsileave-1', src: './img/opsileave-ss1.jpg' },
-                { id: 'project-opsileave-2', src: './img/opsileave-ss2.jpg' },
-                { id: 'project-opsileave-3', src: './img/opsileave-ss3.jpg' },
+                { id: 'project-opsileave-1', src: './img/opsileave-ss1.webp' },
+                { id: 'project-opsileave-2', src: './img/opsileave-ss2.webp' },
+                { id: 'project-opsileave-3', src: './img/opsileave-ss3.webp' },
               ],
               technologies: ['TypeScript', 'Next.js', 'Supabase', 'TailwindCSS', 'shadcn/ui'],
             },
@@ -4536,9 +4589,9 @@
               role: 'Fullstack Developer',
               link: 'https://okane-kashite.vercel.app',
               images: [
-                { id: 'project-kane-kashite-1', src: './img/okane-ss1.jpg' },
-                { id: 'project-kane-kashite-2', src: './img/okane-ss2.jpg' },
-                { id: 'project-kane-kashite-3', src: './img/okane-ss3.jpg' },
+                { id: 'project-kane-kashite-1', src: './img/okane-ss1.webp' },
+                { id: 'project-kane-kashite-2', src: './img/okane-ss2.webp' },
+                { id: 'project-kane-kashite-3', src: './img/okane-ss3.webp' },
               ],
               technologies: ['TypeScript', 'Next.js', 'Supabase', 'TailwindCSS', 'shadcn/ui'],
             },
@@ -4548,8 +4601,8 @@
               role: 'Fullstack Developer',
               link: null,
               images: [
-                { id: 'project-opsigo-1', src: './img/fotbar-opsigo.jpg' },
-                { id: 'project-opsigo-2', src: './img/dev-opsicorp.jpg' },
+                { id: 'project-opsigo-1', src: './img/fotbar-opsigo.webp' },
+                { id: 'project-opsigo-2', src: './img/dev-opsicorp.webp' },
               ],
               technologies: ['JavaScript', 'jQuery', 'AngularJS', 'C#', '.NET'],
             },
@@ -4559,8 +4612,8 @@
               role: 'Frontend Engineer',
               link: null,
               images: [
-                { id: 'project-fkh-apps-1', src: './img/login_page.jpg' },
-                { id: 'project-fkh-apps-2', src: './img/dashboard.jpg' },
+                { id: 'project-fkh-apps-1', src: './img/login_page.webp' },
+                { id: 'project-fkh-apps-2', src: './img/dashboard.webp' },
               ],
               technologies: ['JavaScript', 'React JS', 'Laravel', 'MySQL', 'MDBootstrap'],
             },
@@ -4570,7 +4623,7 @@
               role: 'Fullstack Engineer',
               link: 'http://kampungcerdasbersahaja.com/',
               images: [
-                { id: 'project-kampung-desa-1', src: './img/kampung%20desa.png' },
+                { id: 'project-kampung-desa-1', src: './img/kampung%20desa.webp' },
               ],
               technologies: ['JavaScript', 'React JS', 'Express.js', 'Node.js', 'MongoDB', 'Bootstrap 4'],
             },
@@ -4588,9 +4641,9 @@
               role: 'Mobile Developer',
               link: 'https://pandha.web.id/bizniz',
               images: [
-                { id: 'project-bizniz-1', src: './img/bizniz-ss1.png' },
-                { id: 'project-bizniz-2', src: './img/bizniz-ss2.png' },
-                { id: 'project-bizniz-3', src: './img/bizniz-ss3.png' },
+                { id: 'project-bizniz-1', src: './img/bizniz-ss1.webp' },
+                { id: 'project-bizniz-2', src: './img/bizniz-ss2.webp' },
+                { id: 'project-bizniz-3', src: './img/bizniz-ss3.webp' },
               ],
               technologies: ['Flutter', 'Dart', 'Rive', 'flutter_animate', 'Firebase Auth', 'Cloud Firestore'],
             },
@@ -4600,8 +4653,8 @@
               role: 'Fullstack Developer',
               link: null,
               images: [
-                { id: 'project-inidialo-1', src: './img/Blog%20kita-cropped.jpg' },
-                { id: 'project-inidialo-2', src: './img/blog.jpg' },
+                { id: 'project-inidialo-1', src: './img/Blog%20kita-cropped.webp' },
+                { id: 'project-inidialo-2', src: './img/blog.webp' },
               ],
               technologies: ['JavaScript', 'Vue.js', 'Laravel', 'MySQL'],
             },
@@ -4611,9 +4664,9 @@
               role: 'Fullstack Developer',
               link: 'https://bolehdicoba.com',
               images: [
-                { id: 'project-bdd-1', src: './img/bdd.jpg' },
-                { id: 'project-bdd-2', src: './img/bdd-dashboard.jpg' },
-                { id: 'project-bdd-3', src: './img/bdd-form.jpg' },
+                { id: 'project-bdd-1', src: './img/bdd.webp' },
+                { id: 'project-bdd-2', src: './img/bdd-dashboard.webp' },
+                { id: 'project-bdd-3', src: './img/bdd-form.webp' },
               ],
               technologies: ['HTML', 'Bootstrap', 'JavaScript', 'CodeIgniter', 'PHP', 'MySQL'],
             },
@@ -4623,7 +4676,7 @@
               role: 'Frontend Engineer',
               link: 'https://bloombrowser.com/',
               images: [
-                { id: 'project-bloom-1', src: './img/Bloombrowser.png' },
+                { id: 'project-bloom-1', src: './img/Bloombrowser.webp' },
               ],
               technologies: ['JavaScript', 'React JS', 'CSS'],
             },
@@ -4633,12 +4686,12 @@
               role: 'Software Engineer',
               link: null,
               images: [
-                { id: 'project-hoping-1', src: './img/hoping.jpg' },
-                { id: 'project-hoping-2', src: './img/company.jpg' },
-                { id: 'project-hoping-3', src: './img/Bandara%20Kansai.jpeg' },
-                { id: 'project-hoping-4', src: './img/Osaka%20castle.jpeg' },
-                { id: 'project-hoping-5', src: './img/jembatan.jpeg' },
-                { id: 'project-hoping-6', src: './img/balik.JPG' },
+                { id: 'project-hoping-1', src: './img/hoping.webp' },
+                { id: 'project-hoping-2', src: './img/company.webp' },
+                { id: 'project-hoping-3', src: './img/Bandara%20Kansai.webp' },
+                { id: 'project-hoping-4', src: './img/Osaka%20castle.webp' },
+                { id: 'project-hoping-5', src: './img/jembatan.webp' },
+                { id: 'project-hoping-6', src: './img/balik.webp' },
               ],
               technologies: ['Java', 'MySQL', 'JavaScript', 'Visual Basic'],
             },
@@ -4648,8 +4701,8 @@
               role: 'Fullstack Developer',
               link: 'https://ptpnxdjoembang.herokuapp.com/',
               images: [
-                { id: 'project-ptpnx-1', src: './img/Ptpnx.png' },
-                { id: 'project-ptpnx-2', src: './img/Presentation.jpg' },
+                { id: 'project-ptpnx-1', src: './img/Ptpnx.webp' },
+                { id: 'project-ptpnx-2', src: './img/Presentation.webp' },
               ],
               technologies: ['JavaScript', 'React JS', 'Express.js', 'Node.js', 'MongoDB', 'Bootstrap 4'],
             },
@@ -4659,7 +4712,7 @@
               role: 'Fullstack Developer',
               link: 'https://devkami.herokuapp.com/',
               images: [
-                { id: 'project-devkami-1', src: './img/Dev%20Kami.png' },
+                { id: 'project-devkami-1', src: './img/Dev%20Kami.webp' },
               ],
               technologies: ['JavaScript', 'React JS', 'Express.js', 'Node.js', 'MongoDB', 'Bootstrap 4'],
             },
@@ -4669,11 +4722,11 @@
               role: 'Mobile Developer',
               link: 'https://pandha.web.id/dompetz',
               images: [
-                { id: 'project-dompetz-1', src: './img/apps/dompetz-record.jpg' },
-                { id: 'project-dompetz-2', src: './img/apps/dompetz-home.jpg' },
-                { id: 'project-dompetz-3', src: './img/apps/dompetz-budget.jpg' },
-                { id: 'project-dompetz-4', src: './img/apps/dompetz-calendar.jpg' },
-                { id: 'project-dompetz-5', src: './img/apps/dompetz-report.jpg' },
+                { id: 'project-dompetz-1', src: './img/apps/dompetz-record.webp' },
+                { id: 'project-dompetz-2', src: './img/apps/dompetz-home.webp' },
+                { id: 'project-dompetz-3', src: './img/apps/dompetz-budget.webp' },
+                { id: 'project-dompetz-4', src: './img/apps/dompetz-calendar.webp' },
+                { id: 'project-dompetz-5', src: './img/apps/dompetz-report.webp' },
               ],
               technologies: ['Flutter', 'Dart', 'Riverpod', 'Drift', 'Firebase', 'RevenueCat'],
             },
@@ -4683,12 +4736,12 @@
               role: 'Mobile Developer',
               link: 'https://pandha.web.id/trip-tracker',
               images: [
-                { id: 'project-trip-1', src: './img/apps/trip-home.jpg' },
-                { id: 'project-trip-2', src: './img/apps/trip-journey.jpg' },
-                { id: 'project-trip-3', src: './img/apps/trip-ideas.jpg' },
-                { id: 'project-trip-4', src: './img/apps/trip-packing.jpg' },
-                { id: 'project-trip-5', src: './img/apps/trip-book.jpg' },
-                { id: 'project-trip-6', src: './img/apps/trip-recap.jpg' },
+                { id: 'project-trip-1', src: './img/apps/trip-home.webp' },
+                { id: 'project-trip-2', src: './img/apps/trip-journey.webp' },
+                { id: 'project-trip-3', src: './img/apps/trip-ideas.webp' },
+                { id: 'project-trip-4', src: './img/apps/trip-packing.webp' },
+                { id: 'project-trip-5', src: './img/apps/trip-book.webp' },
+                { id: 'project-trip-6', src: './img/apps/trip-recap.webp' },
               ],
               technologies: ['Flutter', 'Drift', 'Riverpod', 'Firebase', 'TypeScript', 'RevenueCat'],
             },
@@ -4713,9 +4766,9 @@
           const indexOfProject = (key) => projectMeta.findIndex((p) => p.key === key);
           const openByKey = (key) => () => this.openProject(indexOfProject(key));
           const appLooks = [
-            { key: 'dompetz', hue: 'oklch(0.85 0.14 82)', live: true, icon: './img/apps/dompetz-icon.png' },
-            { key: 'bizniz', hue: 'oklch(0.84 0.11 150)', live: false, icon: './img/apps/bizniz-icon.png' },
-            { key: 'tripTracker', hue: 'oklch(0.82 0.1 355)', live: false, icon: './img/apps/trip-icon.png' },
+            { key: 'dompetz', hue: 'oklch(0.85 0.14 82)', live: true, icon: './img/apps/dompetz-icon.webp' },
+            { key: 'bizniz', hue: 'oklch(0.84 0.11 150)', live: false, icon: './img/apps/bizniz-icon.webp' },
+            { key: 'tripTracker', hue: 'oklch(0.82 0.1 355)', live: false, icon: './img/apps/trip-icon.webp' },
           ];
           const appSpreads = appLooks.map((look, n) => {
             const meta = projectMeta[indexOfProject(look.key)];
@@ -4753,10 +4806,10 @@
           });
 
           const wallYears = [
-            ['2025 — 2026', [['haikal', 'haikal-ss1.jpg'], ['opsileave', 'opsileave-ss1.jpg'], ['kaneKashite', 'okane-ss1.jpg']]],
-            [`2021 — ${t.now}`, [['opsigo', 'fotbar-opsigo.jpg']]],
-            ['2020', [['iniDiaLo', 'Blog%20kita-cropped.jpg'], ['bolehDicobaDigital', 'bdd-dashboard.jpg'], ['bloomBrowser', 'Bloombrowser.png'], ['fkh', 'fkhapps.png'], ['hoping', 'hoping.jpg']]],
-            ['2019', [['kampungDesa', 'kampung%20desa.png'], ['ptpnx', 'Ptpnx.png'], ['devkami', 'Dev%20Kami.png']]],
+            ['2025 — 2026', [['haikal', 'haikal-ss1.webp'], ['opsileave', 'opsileave-ss1.webp'], ['kaneKashite', 'okane-ss1.webp']]],
+            [`2021 — ${t.now}`, [['opsigo', 'fotbar-opsigo.webp']]],
+            ['2020', [['iniDiaLo', 'Blog%20kita-cropped.webp'], ['bolehDicobaDigital', 'bdd-dashboard.webp'], ['bloomBrowser', 'Bloombrowser.webp'], ['fkh', 'fkhapps.webp'], ['hoping', 'hoping.webp']]],
+            ['2019', [['kampungDesa', 'kampung%20desa.webp'], ['ptpnx', 'Ptpnx.webp'], ['devkami', 'Dev%20Kami.webp']]],
           ];
           const archiveYears = wallYears.map(([year, items]) => ({
             year,
@@ -4798,8 +4851,8 @@
               title: 'Flying Under the Moon Light',
               tools: L.artworkTools['drawing-amber'],
               tilt: -2,
-              imgSrc: './img/amber.jpeg',
-              thumbSrc: './img/thumbs/amber.jpeg'
+              imgSrc: './img/amber.webp',
+              thumbSrc: './img/thumbs/amber.webp'
             },
             {
               baseId: 'drawing-senja',
@@ -4807,8 +4860,8 @@
               title: '花びらたちのマーチ',
               tools: L.artworkTools['drawing-senja'],
               tilt: 2,
-              imgSrc: './img/senja.jpg',
-              thumbSrc: './img/thumbs/senja.jpg'
+              imgSrc: './img/senja.webp',
+              thumbSrc: './img/thumbs/senja.webp'
             },
             {
               baseId: 'drawing-comet',
@@ -4816,8 +4869,8 @@
               title: 'Comet - 優しい彗星',
               tools: L.artworkTools['drawing-comet'],
               tilt: -1.6,
-              imgSrc: './img/yasashii-suishei.f1054ad3.jpeg',
-              thumbSrc: './img/thumbs/yasashii-suishei.f1054ad3.jpeg'
+              imgSrc: './img/yasashii-suishei.f1054ad3.webp',
+              thumbSrc: './img/thumbs/yasashii-suishei.f1054ad3.webp'
             },
             {
               baseId: 'drawing-koshien',
@@ -4825,8 +4878,8 @@
               title: "Let's go to the Koshien!!",
               tools: L.artworkTools['drawing-koshien'],
               tilt: 1.8,
-              imgSrc: './img/koshien.jpg',
-              thumbSrc: './img/thumbs/koshien.jpg'
+              imgSrc: './img/koshien.webp',
+              thumbSrc: './img/thumbs/koshien.webp'
             },
           ];
 
@@ -5088,7 +5141,7 @@
             goContact: () => this.goToPage(4),
             openProfilePhoto: () =>
               this.openLightbox({
-                src: './img/profile-picture.jpg',
+                src: './img/profile-picture.webp',
                 caption: 'Panji Gemilang — Software Engineer & Mobile Dev',
               }),
 
