@@ -6,6 +6,7 @@ window.SITE_TRANSLATIONS = window.SITE_TRANSLATIONS || {}
 window.SITE_TRANSLATIONS.id = {
   ui: {
     docTitle: "Panji Gemilang — Portofolio Software Engineer",
+    metaDescription: "Panji Gemilang — Software Engineer & Mobile Developer dengan pengalaman 5+ tahun membangun aplikasi web dan mobile yang modern, skalabel, dan berfokus pada pengguna. Fullstack Developer di Opsigo, juara Grand Prize Japan Hackathon II 2021.",
     langLabel: "Bahasa",
     splashLoading: "Memuat portofolio…",
     splashWelcomeFirst: "S",

@@ -6,6 +6,7 @@ window.SITE_TRANSLATIONS = window.SITE_TRANSLATIONS || {}
 window.SITE_TRANSLATIONS.en = {
   ui: {
     docTitle: "Panji Gemilang — Software Engineer Portfolio",
+    metaDescription: "Panji Gemilang — Software Engineer & Mobile Developer with 5+ years building modern, scalable, user-focused web and mobile apps. Fullstack Developer at Opsigo and Grand Prize winner of Japan Hackathon II 2021.",
     langLabel: "Language",
     splashLoading: "Loading the portfolio…",
     splashWelcomeFirst: "W",

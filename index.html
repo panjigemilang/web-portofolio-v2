@@ -1,9 +1,99 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Panji Gemilang — Software Engineer Portfolio</title>
+    <meta
+      name="description"
+      content="Panji Gemilang — Software Engineer & Mobile Developer with 5+ years building modern, scalable, user-focused web and mobile apps. Fullstack Developer at Opsigo and Grand Prize winner of Japan Hackathon II 2021."
+    />
+    <meta name="author" content="Panji Gemilang" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#efe9dc" />
+    <link rel="canonical" href="https://panjigemilang.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://panjigemilang.vercel.app/?lang=en" />
+    <link rel="alternate" hreflang="id" href="https://panjigemilang.vercel.app/?lang=id" />
+    <link rel="alternate" hreflang="ja" href="https://panjigemilang.vercel.app/?lang=ja" />
+    <link rel="alternate" hreflang="x-default" href="https://panjigemilang.vercel.app/" />
+
+    <!-- Icons & PWA manifest -->
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Panji Gemilang" />
+    <meta property="og:url" content="https://panjigemilang.vercel.app/" />
+    <meta property="og:title" content="Panji Gemilang — Software Engineer Portfolio" />
+    <meta
+      property="og:description"
+      content="Software Engineer & Mobile Developer with 5+ years building modern, scalable, user-focused web and mobile apps."
+    />
+    <meta property="og:image" content="https://panjigemilang.vercel.app/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="P.G. Notebook cover beside a polaroid photo of Panji Gemilang" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="profile:first_name" content="Panji" />
+    <meta property="profile:last_name" content="Gemilang" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Panji Gemilang — Software Engineer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Software Engineer & Mobile Developer with 5+ years building modern, scalable, user-focused web and mobile apps."
+    />
+    <meta name="twitter:image" content="https://panjigemilang.vercel.app/img/og-image.jpg" />
+    <meta name="twitter:image:alt" content="P.G. Notebook cover beside a polaroid photo of Panji Gemilang" />
+
+    <!-- Structured data: who this site is about (Google knowledge panel / rich results) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://panjigemilang.vercel.app/#website",
+            "url": "https://panjigemilang.vercel.app/",
+            "name": "Panji Gemilang — Software Engineer Portfolio",
+            "inLanguage": ["en", "id", "ja"],
+            "about": { "@id": "https://panjigemilang.vercel.app/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://panjigemilang.vercel.app/#profile",
+            "url": "https://panjigemilang.vercel.app/",
+            "isPartOf": { "@id": "https://panjigemilang.vercel.app/#website" },
+            "mainEntity": { "@id": "https://panjigemilang.vercel.app/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://panjigemilang.vercel.app/#person",
+            "name": "Panji Gemilang",
+            "url": "https://panjigemilang.vercel.app/",
+            "image": "https://panjigemilang.vercel.app/img/profile-picture.jpg",
+            "jobTitle": "Software Engineer",
+            "description": "Software Engineer & Mobile Developer with 5+ years building modern, scalable, user-focused web and mobile apps.",
+            "worksFor": { "@type": "Organization", "name": "Opsigo" },
+            "email": "mailto:panjigemilang31298@gmail.com",
+            "award": "Grand Prize — Japan Hackathon II 2021",
+            "knowsAbout": ["Software Engineering", "Fullstack Web Development", "Frontend Development", "Mobile App Development", "Digital Illustration"],
+            "sameAs": [
+              "https://github.com/panjigemilang",
+              "https://linkedin.com/in/panji-g",
+              "https://instagram.com/_panjig"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- support.js pulls React/ReactDOM/Babel from unpkg: open the connection early -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <!-- Site copy for each language. Plain head scripts (not <helmet>) so
          they're loaded synchronously, before support.js mounts the page. -->
     <script src="./translations/site/en.js"></script>
@@ -13,6 +103,46 @@
     <script src="./support.js"></script>
   </head>
   <body>
+    <!-- Crawler / no-JS fallback: the notebook itself renders client-side, so
+         this gives search engines and no-JS visitors the real content. -->
+    <noscript>
+      <main style="max-width: 720px; margin: 40px auto; padding: 0 20px; font-family: Georgia, serif; line-height: 1.6; color: #2a2620">
+        <header>
+          <img src="./img/profile-picture.jpg" alt="Portrait of Panji Gemilang" width="160" height="213" style="object-fit: cover" />
+          <h1>Panji Gemilang — Software Engineer &amp; Mobile Developer</h1>
+          <p>Software Engineer with 5+ years of experience building modern, scalable, and user-focused web and mobile applications. Currently a Fullstack Developer at Opsigo.</p>
+        </header>
+        <section>
+          <h2>Highlights</h2>
+          <ul>
+            <li>Grand Prize Winner — Japan Hackathon II 2021 (232 participants from 46 countries), with Ubuntu Hub (U-BOX).</li>
+            <li>Fullstack Developer at Opsigo (Opsicorp), corporate travel management.</li>
+            <li>2020 — Software Engineer at (有) ホーピング Hoping, Osaka, Japan.</li>
+            <li>Creator of Bizniz, Opsileave and Kane Kashite.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Selected projects</h2>
+          <ul>
+            <li><a href="https://haikal-management.vercel.app">Haikal Management System</a> — shop management and revenue reporting.</li>
+            <li><a href="https://opsileave.vercel.app">Opsileave</a> — employee leave management.</li>
+            <li><a href="https://okane-kashite.vercel.app">Kane Kashite</a> — shared trip expense tracking.</li>
+            <li><a href="https://pandha.web.id/dompetz">DompetZ</a> — offline-first personal finance app for Android.</li>
+            <li><a href="https://pandha.web.id/trip-tracker">Trip Tracker</a> — offline-first trip planner (Android &amp; iOS beta).</li>
+            <li><a href="https://pandha.web.id/bizniz">Bizniz</a> — business feasibility and profit projection app.</li>
+            <li>Opsigo (Opsicorp), FKH Apps, Ubuntu Hub (U-BOX), Kampung Desa, Bloom Browser, Boleh Dicoba Digital, PTPN X, Devkami.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <ul>
+            <li>Email: <a href="mailto:panjigemilang31298@gmail.com">panjigemilang31298@gmail.com</a></li>
+            <li><a href="https://github.com/panjigemilang">GitHub</a> · <a href="https://linkedin.com/in/panji-g">LinkedIn</a> · <a href="https://instagram.com/_panjig">Instagram</a></li>
+          </ul>
+        </section>
+        <p><em>Enable JavaScript to open the interactive notebook portfolio.</em></p>
+      </main>
+    </noscript>
     <x-dc>
       <helmet>
         <style>
@@ -36,6 +166,18 @@
           ::selection {
             background: oklch(0.87 0.17 95);
             color: oklch(0.2 0.014 85);
+          }
+          /* Visually hidden, still read by screen readers and crawlers */
+          .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
           }
           [data-hide-scrollbar]::-webkit-scrollbar {
             display: none;
@@ -1597,7 +1739,8 @@
                         letter-spacing: -0.02em;
                       "
                     >
-                      Panji G.
+                      <span aria-hidden="true">Panji G.</span>
+                      <span class="sr-only">Panji Gemilang — {{ t.coverKicker }}</span>
                     </h1>
 
                     <p
@@ -3362,6 +3505,8 @@
           const L = window.SITE_TRANSLATIONS[code];
           document.documentElement.lang = code;
           if (L && L.ui.docTitle) document.title = L.ui.docTitle;
+          const desc = document.querySelector('meta[name="description"]');
+          if (desc && L && L.ui.metaDescription) desc.setAttribute('content', L.ui.metaDescription);
         };
         setLang = (code) => {
           if (!this.isSupportedLang(code) || code === this.state.lang) return;

@@ -6,6 +6,7 @@ window.SITE_TRANSLATIONS = window.SITE_TRANSLATIONS || {}
 window.SITE_TRANSLATIONS.ja = {
   ui: {
     docTitle: "Panji Gemilang — ソフトウェアエンジニア ポートフォリオ",
+    metaDescription: "Panji Gemilang — 5年以上の経験を持つソフトウェアエンジニア & モバイルデベロッパー。モダンでスケーラブル、ユーザー中心のWeb・モバイルアプリを開発。Opsigo のフルスタック開発者、Japan Hackathon II 2021 グランプリ受賞。",
     langLabel: "言語",
     splashLoading: "ポートフォリオを読み込み中…",
     splashWelcomeFirst: "よ",
