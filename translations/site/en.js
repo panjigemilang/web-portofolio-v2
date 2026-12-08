@@ -33,6 +33,7 @@ window.SITE_TRANSLATIONS.en = {
     nextPhoto: "show the next photo",
     stampLive: "ON GOOGLE PLAY",
     stampBeta: "CLOSED BETA",
+    stampReview: "PRODUCTION REVIEW",
     appPage: "App page",
     heroPlace: "1st Place",
     heroTitle: "Grand Prize Winner — Japan Hackathon II 2021",
@@ -320,6 +321,7 @@ window.SITE_TRANSLATIONS.en = {
       facts: ["The amount field is a calculator: type 50.000 × 3 and save", "Several wallets and currencies, with net worth on one screen", "Works fully offline; Google sync is an optional Premium feature"],
       blocks: ["DompetZ keeps the whole ledger on the phone, so recording money never waits for a network.", {"h": "What it does"}, {"list": ["Calculator-style keypad for recording transactions", "Multiple accounts and currencies with net worth", "Expenses, income, transfers and debts", "Budget envelopes, savings targets and reports", "Backup, import from Wallet, and app lock", "Optional Google sync and receipt scanning on Premium", "Record calendar and spending reports with insights"]}],
       captions: ["DompetZ - Record a transaction", "DompetZ - Home summary with balances hidden", "DompetZ - Budgets and savings goals", "DompetZ - Record calendar", "DompetZ - Spending structure"],
+      stats: { devices: "Device acquisitions", devicesNote: "on Google Play", premium: "Premium users", premiumNote: "{lifetime} lifetime · {subs} subscription", live: "Live for", liveValue: "{n} days", liveNote: "since 16 Nov 2026" },
       shots: ["50.000 × 3, saved", "balances, hidden", "Japan fund: 70%", "every day, counted", "where it all went"],
     },
     tripTracker: {

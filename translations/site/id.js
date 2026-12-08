@@ -33,6 +33,7 @@ window.SITE_TRANSLATIONS.id = {
     nextPhoto: "tampilkan foto berikutnya",
     stampLive: "ADA DI GOOGLE PLAY",
     stampBeta: "CLOSED BETA",
+    stampReview: "REVIEW PRODUKSI",
     appPage: "Halaman aplikasi",
     heroPlace: "Juara 1",
     heroTitle: "Pemenang Grand Prize — Japan Hackathon II 2021",
@@ -297,6 +298,7 @@ window.SITE_TRANSLATIONS.id = {
       facts: ["Kolom nominalnya kalkulator: ketik 50.000 × 3 lalu simpan", "Banyak dompet dan mata uang, kekayaan bersih dalam satu layar", "Jalan penuh tanpa internet; sinkron Google opsional di Premium"],
       blocks: ["DompetZ menyimpan seluruh catatan di ponsel, jadi mencatat uang tidak pernah menunggu jaringan.", {"h": "Fiturnya"}, {"list": ["Papan angka ala kalkulator untuk mencatat transaksi", "Banyak akun dan mata uang dengan kekayaan bersih", "Pengeluaran, pemasukan, transfer, dan utang-piutang", "Amplop budget, target tabungan, dan laporan", "Backup, impor dari Wallet, dan kunci aplikasi", "Sinkron Google dan scan struk opsional di Premium", "Kalender catatan dan laporan dengan insight"]}],
       captions: ["DompetZ - Catat transaksi", "DompetZ - Ringkasan beranda dengan saldo tersembunyi", "DompetZ - Budget dan celengan target", "DompetZ - Kalender catatan", "DompetZ - Struktur pengeluaran"],
+      stats: { devices: "Akuisisi perangkat", devicesNote: "di Google Play", premium: "Pengguna Premium", premiumNote: "{lifetime} lifetime · {subs} langganan", live: "Sudah live", liveValue: "{n} hari", liveNote: "sejak 16 Nov 2026" },
       shots: ["50.000 × 3, simpan", "saldo disembunyikan", "celengan Jepang: 70%", "tiap hari terhitung", "larinya ke mana"],
     },
     tripTracker: {
