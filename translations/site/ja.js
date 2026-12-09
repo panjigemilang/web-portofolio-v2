@@ -297,7 +297,7 @@ window.SITE_TRANSLATIONS.ja = {
       facts: ["金額欄がそのまま電卓：50.000 × 3 と打って保存", "複数の財布と通貨、純資産をひと画面で", "完全オフラインで動作。Google同期はプレミアムの任意機能"],
       blocks: ["DompetZは記録をすべて端末に保存するので、入力が通信を待つことはありません。", {"h": "主な機能"}, {"list": ["電卓式キーパッドで取引を記録", "複数口座・複数通貨と純資産", "支出・収入・振替・貸し借り", "予算封筒、貯金目標、レポート", "バックアップ、Walletからのインポート、アプリロック", "プレミアム：Google同期とレシート読み取り（任意）", "記録カレンダーと気づき付きのレポート"]}],
       captions: ["DompetZ - 取引の記録", "DompetZ - 残高を隠したホーム", "DompetZ - 予算と貯金目標", "DompetZ - 記録カレンダー", "DompetZ - 支出の内訳"],
-      stats: { devices: "端末獲得数", devicesNote: "Google Playにて", premium: "プレミアム会員", premiumNote: "買い切り{lifetime} · サブスク{subs}", live: "公開から", liveValue: "{n}日", liveNote: "2026年11月16日リリース" },
+      stats: { devices: "端末獲得数", devicesNote: "Google Playにて・増加中", premium: "プレミアム会員", premiumNote: "買い切り{lifetime} · サブスク{subs}", live: "公開から", liveValue: "{n}日", liveNote: "2026年11月16日リリース" },
       shots: ["50.000 × 3、保存", "残高は非表示", "日本貯金：70%", "毎日を記録", "何に使った？"],
     },
     tripTracker: {
